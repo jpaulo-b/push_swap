@@ -1,0 +1,40 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   op1.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jpaulo-b <jpaulo-b@student.42porto.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/08 15:47:17 by jpaulo-b          #+#    #+#             */
+/*   Updated: 2025/12/08 15:47:17 by jpaulo-b         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "pushswap.h"
+
+//  push_a and push_b
+void	pa(t_list **stack1, t_list **stack2)
+{
+	t_list	*push_b;
+
+	if (!*stack2)
+		return ;
+	push_b = (*stack2)->next;
+	(*stack2)->next = *stack1;
+	*stack1 = *stack2;
+	*stack2 = push_b;
+	ft_putstr_fd("pa\n", 1);
+}
+
+void	pb(t_list **stack1, t_list **stack2)
+{
+	t_list	*push_a;
+
+	if (!*stack1)
+		return ;
+	push_a = (*stack1)->next;
+	(*stack1)->next = *stack2;
+	*stack2 = *stack1;
+	*stack1 = push_a;
+	ft_putstr_fd("pb\n", 1);
+}
